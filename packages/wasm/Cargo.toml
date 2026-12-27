@@ -1,0 +1,16 @@
+[package]
+name = "strata-wasm"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+# rlib lets `cargo bench` link the same kernels natively.
+crate-type = ["cdylib", "rlib"]
+
+[dev-dependencies]
+criterion = { version = "0.8", default-features = false }
+
+[[bench]]
+name = "pipeline"
+harness = false

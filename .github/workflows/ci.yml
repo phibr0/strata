@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      SOFTWARE_GPU: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.23.1
+        with:
+          node-version: '26'
+          cache: true
+      - uses: Swatinem/rust-cache@v2.9.3
+      - run: vp exec playwright install --with-deps --no-shell chromium
+      - run: cargo fmt --check && cargo clippy --all-targets -- --deny warnings
+      - run: vp run test:rust
+      - run: vp run build
+      - run: vp check
+      - run: vp run test
+      - run: vp run verify:package
+      - run: vp run size
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: vitest
+          path: .vitest
+          include-hidden-files: true
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.23.1
+        with:
+          node-version: '26'
+          cache: true
+      - uses: Swatinem/rust-cache@v2.9.3
+      - run: vp run docs:build
+      - run: vp -C apps/docs dlx wrangler@4.177.0 deploy
+        if: github.event_name == 'push'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  # Needs a real GPU.
+  browsers:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.23.1
+        with:
+          node-version: '26'
+          cache: true
+      - uses: Swatinem/rust-cache@v2.9.3
+      - run: vp exec playwright install webkit firefox
+      - run: vp run build:wasm
+      - run: vp test run --project 'browser (webkit)' --project firefox
+
+  # The reference screenshots come from macOS 27. Other systems draw text differently.
+  visual:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.23.1
+        with:
+          node-version: '26'
+          cache: true
+      - uses: Swatinem/rust-cache@v2.9.3
+      - run: vp exec playwright install --no-shell chromium
+      - run: vp run test:visual
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: screenshots
+          path: .vitest
+          include-hidden-files: true
+
+  # Measures the base and the change on the same machine, because timings from
+  # different runners cannot be compared. macOS runners expose a real GPU.
+  benchmark:
+    if: github.event_name == 'pull_request'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: voidzero-dev/setup-vp@v1.23.1
+        with:
+          node-version: '26'
+          cache: true
+      - uses: Swatinem/rust-cache@v2.9.3
+      - run: vp exec playwright install --no-shell chromium
+      - name: Measure the base
+        run: |
+          git checkout ${{ github.event.pull_request.base.sha }}
+          vp install
+          vp run bench
+          vp run bench:save
+      - name: Measure the change
+        run: |
+          git checkout ${{ github.sha }}
+          vp install
+          vp run bench
+          vp run bench:compare

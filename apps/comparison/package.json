@@ -1,0 +1,30 @@
+{
+  "name": "@strata/comparison",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts",
+    "bench": "node bench.ts",
+    "memory": "node memory.ts"
+  },
+  "dependencies": {
+    "@strata/core": "workspace:*",
+    "@tanstack/charts": "^1.5.1",
+    "chart.js": "^4.6.3",
+    "chartgpu": "^0.4.0",
+    "echarts": "^6.1.0",
+    "lightweight-charts": "^5.4.0",
+    "plotly.js-gl2d-dist-min": "^4.3.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "recharts": "^3.11.3",
+    "uplot": "^1.6.32"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "playwright": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

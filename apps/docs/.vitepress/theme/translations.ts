@@ -1,0 +1,36 @@
+import { defineMessages } from '@strata/core/all';
+
+defineMessages('de', {
+  plot: 'Datenpunkte',
+  legend: 'Datenreihen',
+  table: 'Diagrammdaten',
+  openTable: 'Als Tabelle anzeigen',
+  overview: 'Übersicht',
+  rangeStart: 'Anfang des sichtbaren Bereichs',
+  rangeEnd: 'Ende des sichtbaren Bereichs',
+  visibleRange: 'Sichtbarer Bereich',
+  noValue: 'kein Wert',
+  other: 'Sonstige',
+  noScript: 'Dieses Diagramm braucht JavaScript, um seine Daten zu zeichnen.',
+  explore: 'Kein Punkt ausgewählt. Mit den Pfeiltasten erkunden.',
+  kinds: {
+    line: 'Linie',
+    area: 'Fläche',
+    range: 'Bereich',
+    bar: 'Balken',
+    'error-bar': 'Fehlerbalken',
+    histogram: 'Histogramm',
+    scatter: 'Punktwolke',
+    heatmap: 'Heatmap',
+    candlestick: 'Kerzen',
+    pie: 'Kreis',
+  },
+  columns: { open: 'Eröffnung', high: 'Hoch', low: 'Tief', close: 'Schluss' },
+  points: (count, text) => `${text} ${count === 1 ? 'Punkt' : 'Punkte'}`,
+  rows: (count, text) => `${text} ${count === 1 ? 'Zeile' : 'Zeilen'}`,
+  sampledRows: (shown, total) => `${shown} von ${total} Zeilen, gleichmäßig verteilt`,
+  range: (start, end) => `Zeigt ${start} bis ${end}.`,
+  series: (label, kind, points) => `${label}, ${kind}, ${points}, keine Werte.`,
+  seriesValues: (label, kind, points, lowest, highest) =>
+    `${label}, ${kind}, ${points}, von ${lowest} bis ${highest}.`,
+});

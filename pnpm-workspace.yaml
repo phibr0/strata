@@ -1,0 +1,16 @@
+packages:
+  - packages/*
+  - apps/*
+  - examples/*
+
+catalog:
+  '@types/node': ^26.0.0
+  '@types/react': ^19.0.0
+  '@types/react-dom': ^19.0.0
+  '@vitest/browser-playwright': 5.1.2
+  '@webgpu/types': ^0.1.74
+  binaryen: ^132.0.0
+  playwright: 1.66.1
+  react: ^19.0.0
+  react-dom: ^19.0.0
+  vite-plus: 1.11.1

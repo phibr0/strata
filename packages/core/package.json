@@ -1,0 +1,78 @@
+{
+  "name": "@strata/core",
+  "version": "0.1.0",
+  "description": "Composable WebGPU charts as native web components",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./src/theme.css",
+    "./dist/theme.css",
+    "./src/entries/index.ts",
+    "./src/entries/all.ts",
+    "./src/entries/annotation.ts",
+    "./src/entries/area.ts",
+    "./src/entries/axis.ts",
+    "./src/entries/bar.ts",
+    "./src/entries/candlestick.ts",
+    "./src/entries/error-bar.ts",
+    "./src/entries/heatmap.ts",
+    "./src/entries/histogram.ts",
+    "./src/entries/labels.ts",
+    "./src/entries/legend.ts",
+    "./src/entries/line.ts",
+    "./src/entries/link.ts",
+    "./src/entries/log.ts",
+    "./src/entries/overview.ts",
+    "./src/entries/pie.ts",
+    "./src/entries/range.ts",
+    "./src/entries/scatter.ts",
+    "./src/entries/table.ts",
+    "./src/entries/tooltip.ts",
+    "./src/entries/zoom.ts",
+    "./dist/index.js",
+    "./dist/all.js",
+    "./dist/annotation.js",
+    "./dist/area.js",
+    "./dist/axis.js",
+    "./dist/bar.js",
+    "./dist/candlestick.js",
+    "./dist/error-bar.js",
+    "./dist/heatmap.js",
+    "./dist/histogram.js",
+    "./dist/labels.js",
+    "./dist/legend.js",
+    "./dist/line.js",
+    "./dist/link.js",
+    "./dist/log.js",
+    "./dist/overview.js",
+    "./dist/pie.js",
+    "./dist/range.js",
+    "./dist/scatter.js",
+    "./dist/table.js",
+    "./dist/tooltip.js",
+    "./dist/zoom.js"
+  ],
+  "exports": {
+    ".": "./src/entries/index.ts",
+    "./theme.css": "./src/theme.css",
+    "./*": "./src/entries/*.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./theme.css": "./dist/theme.css",
+      "./*": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.js"
+      }
+    }
+  },
+  "devDependencies": {
+    "@strata/wasm": "workspace:*"
+  }
+}

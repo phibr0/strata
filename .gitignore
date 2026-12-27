@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+.vitest/
+.bench/
+*.tgz
+*.wasm
+.DS_Store
+results/
+**/.vitepress/cache/
+**/.vitepress/dist/

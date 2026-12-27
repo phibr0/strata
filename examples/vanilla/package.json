@@ -1,0 +1,12 @@
+{
+  "name": "@strata/example-vanilla",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.ts"
+  },
+  "dependencies": {
+    "@strata/core": "workspace:*"
+  }
+}

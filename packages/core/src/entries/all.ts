@@ -1,0 +1,23 @@
+/** Every chart type and part at once, for prototypes. Pages load faster with only what they use. */
+export * from './index.ts';
+export * from './annotation.ts';
+export * from './axis.ts';
+export * from './export.ts';
+export * from './labels.ts';
+export * from './legend.ts';
+export * from './link.ts';
+export * from './overview.ts';
+export * from './table.ts';
+export * from './tooltip.ts';
+export * from './zoom.ts';
+import './area.ts';
+import './bar.ts';
+import './candlestick.ts';
+import './error-bar.ts';
+import './heatmap.ts';
+import './histogram.ts';
+import './line.ts';
+import './log.ts';
+import './pie.ts';
+import './range.ts';
+import './scatter.ts';

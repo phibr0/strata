@@ -1,0 +1,14 @@
+{
+  "name": "strata",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "@webgpu/types": "catalog:",
+    "binaryen": "catalog:",
+    "playwright": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

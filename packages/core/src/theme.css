@@ -1,0 +1,67 @@
+/*
+ * Design tokens. They sit in a layer with zero specificity, so any page rule
+ * such as `:root { --chart-series-1: ... }` overrides them. Set `color-scheme`
+ * on the page to choose light, dark, or both.
+ *
+ * The series order is what keeps neighbours distinguishable for color-blind
+ * readers; re-validate it when changing colors.
+ */
+@layer strata {
+  :where(:root) {
+    --chart-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --chart-surface: light-dark(oklch(1 0 0), oklch(0.2134 0 0));
+    --chart-ink: light-dark(oklch(0.2134 0 0), oklch(0.9521 0 0));
+    --chart-ink-muted: light-dark(oklch(0.5103 0 0), oklch(0.6927 0 0));
+    --chart-grid: light-dark(oklch(0.928 0 0), oklch(0.3092 0 0));
+    --chart-axis: light-dark(oklch(0.8141 0 0), oklch(0.3979 0 0));
+    --chart-border: color-mix(in oklch, var(--chart-ink) 10%, transparent);
+    --chart-focus: var(--chart-series-1);
+
+    --chart-series-1: light-dark(oklch(0.5917 0.171 254.8), oklch(0.6362 0.1677 253.6));
+    --chart-series-2: light-dark(oklch(0.6976 0.1771 44.3), oklch(0.6609 0.1765 43.7));
+    --chart-series-3: light-dark(oklch(0.6972 0.1351 172.1), oklch(0.652 0.1255 172.7));
+    --chart-series-4: light-dark(oklch(0.7794 0.1637 75.9), oklch(0.6977 0.1464 74.8));
+    --chart-series-5: light-dark(oklch(0.7324 0.1444 355.6), oklch(0.6408 0.1919 358.4));
+    --chart-series-6: light-dark(oklch(0.5497 0.1797 143.7), oklch(0.6469 0.2086 143.8));
+    --chart-series-7: light-dark(oklch(0.5374 0.2156 285.8), oklch(0.6831 0.1501 289.3));
+    --chart-series-8: light-dark(oklch(0.6342 0.2028 24.8), oklch(0.6691 0.1703 22.4));
+
+    /* Heatmaps go from the first to the last. Low values stay close to the surface. */
+    --chart-ramp-1: light-dark(oklch(0.907 0.0434 251.5), oklch(0.36 0.1165 257.6));
+    --chart-ramp-2: light-dark(oklch(0.771 0.1006 251.4), oklch(0.5109 0.1577 256.4));
+    --chart-ramp-3: light-dark(oklch(0.6362 0.1677 253.6), oklch(0.6362 0.1677 253.6));
+    --chart-ramp-4: light-dark(oklch(0.5109 0.1577 256.4), oklch(0.771 0.1006 251.4));
+    --chart-ramp-5: light-dark(oklch(0.36 0.1165 257.6), oklch(0.907 0.0434 251.5));
+
+    --chart-rise: light-dark(oklch(0.5497 0.1797 143.7), oklch(0.6469 0.2086 143.8));
+    --chart-fall: light-dark(oklch(0.5637 0.1964 26), oklch(0.6691 0.1703 22.4));
+  }
+
+  /* Every series reaches 4.5:1 against the surface. The dark steps already do. */
+  @media (prefers-contrast: more), (forced-colors: active) {
+    :where(:root) {
+      --chart-ink-muted: var(--chart-ink);
+      --chart-grid: light-dark(oklch(0.75 0 0), oklch(0.5 0 0));
+      --chart-axis: var(--chart-ink);
+      --chart-border: var(--chart-ink);
+
+      --chart-series-1: light-dark(oklch(0.5697 0.171 254.8), oklch(0.6362 0.1677 253.6));
+      --chart-series-2: light-dark(oklch(0.5836 0.1771 44.3), oklch(0.6609 0.1765 43.7));
+      --chart-series-3: light-dark(oklch(0.5412 0.1351 172.1), oklch(0.652 0.1255 172.7));
+      --chart-series-4: light-dark(oklch(0.5714 0.1637 75.9), oklch(0.6977 0.1464 74.8));
+      --chart-series-5: light-dark(oklch(0.5864 0.1444 355.6), oklch(0.6408 0.1919 358.4));
+      --chart-series-8: light-dark(oklch(0.5922 0.2028 24.8), oklch(0.6691 0.1703 22.4));
+    }
+  }
+
+  /* Windows contrast themes choose the page's colors. Series keep theirs, to stay distinguishable. */
+  @media (forced-colors: active) {
+    :where(:root) {
+      --chart-surface: Canvas;
+      --chart-ink: CanvasText;
+      --chart-grid: color-mix(in oklab, CanvasText 45%, Canvas);
+      --chart-focus: Highlight;
+    }
+  }
+}

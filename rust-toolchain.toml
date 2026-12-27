@@ -1,0 +1,6 @@
+# Nightly for std::simd and for leaving panic messages out of the WASM file.
+# Pinned, because both may still change between versions.
+[toolchain]
+channel = "nightly-2026-12-20"
+components = ["rustfmt", "clippy", "rust-src"]
+targets = ["wasm32-unknown-unknown"]

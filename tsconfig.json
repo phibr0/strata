@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "lib": ["esnext", "dom", "dom.iterable", "webworker.importscripts"],
+    "types": ["@webgpu/types", "node", "vite-plus/client"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "vite.config.ts",
+    "packages/*/src",
+    "packages/*/test",
+    "apps",
+    "apps/docs/.vitepress/*.ts",
+    "apps/docs/.vitepress/theme",
+    "examples",
+    "tools"
+  ]
+}
